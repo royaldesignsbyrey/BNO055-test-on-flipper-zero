@@ -1,0 +1,10 @@
+App(
+    appid="bno055_monitor",
+    name="BNO055 3-Axis IMU",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="bno055_monitor_app",
+    stack_size=2 * 1024,
+    fap_category="GPIO",
+    fap_version=(1, 0),
+    fap_description="Live Heading, Pitch, and Roll readout for Bosch BNO055 over I2C",
+)
