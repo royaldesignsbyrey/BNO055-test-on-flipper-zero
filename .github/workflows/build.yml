@@ -1,0 +1,23 @@
+name: Build Flipper FAP
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Flipper Application (.fap)
+        uses: flipperdevices/flipperzero-ufbt-action@v1
+        with:
+          app_dir: .
+
+      - name: Upload compiled .fap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bno055_monitor_fap
+          path: dist/*.fap
+          
